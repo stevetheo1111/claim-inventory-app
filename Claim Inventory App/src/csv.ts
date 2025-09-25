@@ -1,0 +1,1 @@
+export function toCSV(rows:any[]): string { const header=['name','brand','age','condition','description','cost'].join(','); const esc=(s:string)=> /[",\n]/.test(s)? '"'+s.replace(/"/g,'""')+'"': s; const body=rows.map((r:any)=>[r.name,r.brand,r.age,r.condition,r.description,String(r.cost??0)].map((c:any)=>esc(String(c??''))).join(',')).join('\n'); return header+'\n'+body }
